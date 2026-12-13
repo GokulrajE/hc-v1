@@ -23,8 +23,8 @@ var _pulse_tween  : Tween
 var _scan_thread  : Thread
 
 # ── constants ─────────────────────────────────────────────────────────────────
-const COLOR_CONNECTED    : Color = Color(0.216, 0.941, 0.094, 1)
-const COLOR_DISCONNECTED : Color = Color(1.0,  0.2,   0.2,   1)
+const COLOR_CONNECTED    : Color = Color(0.55, 0.72, 0.58, 1)
+const COLOR_DISCONNECTED : Color = Color(0.78, 0.50, 0.48, 1)
 const FADE_IN_DURATION   : float = 0.8
 const HOVER_SCALE        : float = 1.08
 const HOVER_DURATION     : float = 0.2
@@ -49,9 +49,22 @@ func _ready() -> void:
 	_port_list           = get_node_or_null("bg/device_panel/scan_content/scroll/port_list")
 	_disc_btn            = get_node_or_null("bg/disc_btn")
 
-	if login_button:       login_button.disabled       = true
+	Services.logout()   # back at the login screen: free any patient this laptop held
+	var server_ui := Control.new()
+	server_ui.set_script(load("res://scripts/server_ui.gd"))
+	add_child(server_ui)
+	if hospital_id_input:
+		var suggest: PanelContainer = load("res://scripts/patient_suggest.gd").new()
+		suggest.setup(hospital_id_input)
+		add_child(suggest)
+		suggest.picked.connect(_on_patient_picked)
+		hospital_id_input.text_submitted.connect(func(_t):
+			suggest.hide()
+			if login_button and not login_button.disabled: _on_login_pressed())
+
+	if login_button:      login_button.disabled       = true
 	if diagnostics_button: diagnostics_button.disabled = true
-	if _rescan_btn:        _rescan_btn.pressed.connect(_start_scan)
+	if _rescan_btn:       _rescan_btn.pressed.connect(_start_scan)
 	if _disc_btn:          _disc_btn.pressed.connect(func(): HCcomm.disconnect_device())
 
 	_setup_button_animations()
@@ -204,7 +217,7 @@ func _populate_port_list(ports: Array) -> void:
 		dot.text = "●"
 		dot.add_theme_font_size_override("font_size", 16)
 		dot.add_theme_color_override("font_color",
-			Color(0.2, 0.9, 0.3, 1) if port_info.is_hc else Color(0.45, 0.45, 0.5, 1))
+			Color(0.55, 0.72, 0.58, 1) if port_info.is_hc else Color(0.45, 0.45, 0.5, 1))
 		dot.custom_minimum_size = Vector2(18, 0)
 		dot.vertical_alignment  = VERTICAL_ALIGNMENT_CENTER
 		row.add_child(dot)
@@ -215,7 +228,7 @@ func _populate_port_list(ports: Array) -> void:
 		lbl.text = disp
 		lbl.add_theme_font_size_override("font_size", 17)
 		lbl.add_theme_color_override("font_color",
-			Color(0.85, 1.0, 0.85, 1) if port_info.is_hc else Color(0.72, 0.72, 0.76, 1))
+			Color(0.85, 0.9, 0.86, 1) if port_info.is_hc else Color(0.72, 0.72, 0.76, 1))
 		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		lbl.clip_text = true
 		row.add_child(lbl)
@@ -225,7 +238,7 @@ func _populate_port_list(ports: Array) -> void:
 		btn.text = port_info.port
 		btn.custom_minimum_size = Vector2(80, 32)
 		btn.add_theme_font_size_override("font_size", 16)
-		var col := Color(0.1, 0.5, 0.1, 1) if port_info.is_hc else Color(0.2, 0.2, 0.35, 1)
+		var col := Color(0.25, 0.38, 0.3, 1) if port_info.is_hc else Color(0.22, 0.24, 0.28, 1)
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = col
 		sb.corner_radius_top_left     = 8
@@ -378,12 +391,50 @@ func _on_login_pressed() -> void:
 		_animate_message("Please enter Hospital ID")
 		return
 	if not Datamanager.user_exists(hospital_id):
-		_animate_message("User not found")
+		hospital_id = _create_assigned(hospital_id)
+		if hospital_id == "":
+			_animate_message("User not found")
+			return
+	# One laptop per patient: ask the NeuroDash server (fails open if unreachable or disabled).
+	if login_button: login_button.disabled = true
+	var verdict: Array = []
+	Services.session_checked.connect(func(allowed, msg): verdict.append([allowed, msg]), CONNECT_ONE_SHOT)
+	Services.login(hospital_id)
+	while verdict.is_empty():
+		await get_tree().process_frame
+	if login_button: login_button.disabled = false
+	if not verdict[0][0]:
+		_animate_message(verdict[0][1])
 		return
 	Appdata.initilize_user(hospital_id)
 	_animate_scene_transition()
 	await get_tree().create_timer(0.3).timeout
 	get_tree().change_scene_to_file("res://scene/mechanism.tscn")
+
+
+## A suggestion was clicked: log in straight away.
+func _on_patient_picked(_id: String) -> void:
+	if login_button and not login_button.disabled:
+		_on_login_pressed()
+	else:
+		_animate_message("Connect the device to log in")
+
+
+## A patient already registered in NeuroDash but new to this computer: create the local
+## folder from the server's ID and affected side. Returns the ID, or "" if not assigned.
+func _create_assigned(id: String) -> String:
+	for patient in NeuroDash.assigned_patients():
+		if patient.id.to_lower() != id.to_lower():
+			continue
+		var created: bool = Datamanager.create_file_structure(patient.id) \
+			and Datamanager.create_session_file(patient.id) \
+			and Datamanager.save_config({
+				"DateTime": Datamanager.get_formatted_datetime(),
+				"HospitalID": patient.id,
+				"AffectedLimb": "Right" if patient.side.to_lower() == "right" else "Left",
+			})
+		return patient.id if created else ""
+	return ""
 
 
 func _on_diagnostics_pressed() -> void:
