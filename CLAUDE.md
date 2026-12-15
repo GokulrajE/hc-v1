@@ -139,6 +139,7 @@ Inner classes holding all game constants — no `class_name`, accessed as `GameD
 | `Juicer` | `FRUIT_COUNT`, `FRUIT_SPACING`, `TARGET_RADIUS`, `HIGHLIGHT_DURATION`, `JUICE_FILL_TIME`, `FORCE_THRESHOLD`, `TRIPOD_BAND`, `GAME_DURATION`, `RESULT_DELAY` |
 | `Catch` | `GAME_DURATION`, `FALL_SPEED`, `SPAWN_DELAY`, `RESULT_DELAY`, `HAND_SPEED` |
 | `SafeCrossing` | `TRIAL_DURATION`, `RESULT_DELAY`, `BASE_SPEED`, `PHASE_HEIGHT` |
+| `SafeCrossing3D` | `EVENT_GAP`, per-difficulty dicts `CRUISE`, `HAZARD_CHANCE`, `GREEN`, `CUE`; `REACT_MIN/MAX` |
 
 ---
 
@@ -202,7 +203,7 @@ Games (all → game_selection.tscn after game over):
   scene/juicer/game.tscn
   scene/catch_game/catch_game.tscn
   scenes/safecrossing/sc_game.tscn
-  scene/safecrossing3D/sc3d_game.tscn   (no mode select — goes direct)
+  scene/safecrossing3D/sc3d_game.tscn   (see docs/sc3d_progress.md)
 
 scene/achievement_card.tscn  (CanvasLayer layer=10, spawned on tree root after each game)
 ```
@@ -348,6 +349,6 @@ Raw file naming: `Datamanager.get_raw_filename(session, trial, mechanism_name)`
 - `selected_difficulty` defaults to `"normal"` on `HyperCubeGame`. Mode select always sets it before launching a game.
 - `get_speed_mode_parameter()` on `HyperCubeGame` **mutates** `expected_targets` as a side effect. Use `get_speed_for()` / `get_expected_targets_for()` when you need read-only access (e.g. mode select cards).
 - `HCcomm.manager.is_open()` stays `true` after physical Bluetooth disconnect — only data timeout detects real disconnect.
-- Safe Crossing 3D (`sc3d_game.tscn`) skips mode select — `_on_sc3d_pressed()` calls `change_scene_to_file` directly.
+- Safe Crossing 3D (`sc3d_game.tscn`) goes through mode select like the other games; its difficulty table is `GameDefs.SafeCrossing3D` and expected targets come from `HyperCubeGame.sc3d_expected_targets()`. The card is still hidden in `game_selection.gd`.
 - `Appdata.reassessing = true` is set when navigating to reassessment from game_selection via Ctrl+R. Assessment scenes check this flag on back/save to decide whether to return to `game_selection.tscn` or `mechanism.tscn`.
 - `.tscn` Color literals require all 4 args: `Color(r, g, b, a)` — 3-arg form causes parse errors.

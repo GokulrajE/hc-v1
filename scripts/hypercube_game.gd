@@ -93,6 +93,7 @@ func get_expected_targets_for(difficulty: String) -> int:
 		"HAT TRICK":     return maxi(int(60.0 / (speed + 0.65)), 1)
 		"CATCH":         return maxi(int(60.0 / (speed + 0.65)), 1)
 		"SAFE CROSSING": return maxi(int(120.0 / (3.0 * speed + 1.6)), 1)
+		"SAFE CROSSING 3D": return sc3d_expected_targets(difficulty)
 		_:               return maxi(int(60.0 / (speed + 1.0)), 1)
 
 func get_speed_mode_parameter(difficulty: String) -> float:
@@ -144,6 +145,7 @@ func compute_speed_mode_parameter(mechanism: HyperCubeMechanism) -> void:
 		"HAT TRICK":     action_window = 0.0   # ball falls freely — no fixed window
 		"CATCH":         action_window = 0.0   # object falls freely — no fixed window
 		"SAFE CROSSING": action_window = 2.0   # braking + crossing window
+		"SAFE CROSSING 3D": action_window = 1.0   # one brake press
 		_:               action_window = 2.0   # TABLE WIPPING: wipe window
 
 	var base_time := avg_reach_time + grip_reach_time + action_window
@@ -151,6 +153,17 @@ func compute_speed_mode_parameter(mechanism: HyperCubeMechanism) -> void:
 	NORMAL_SPEED = base_time
 	HARD_SPEED   = maxf(base_time - 2.0, (1.0+action_window))
 	
+
+## Safe Crossing 3D events are distance-based: one main event every EVENT_GAP metres plus
+## a hazard between them with HAZARD_CHANCE. A careful player spends about half of the
+## 60 s stopped (crossings, red lights, hazards), so ~30 s at cruise speed is assumed.
+## Gives easy 5 / normal 7 / hard 9 (a careful bot scored 5 / 6 / 8).
+func sc3d_expected_targets(difficulty: String) -> int:
+	var d := difficulty.to_lower()
+	if not GameDefs.SafeCrossing3D.CRUISE.has(d):
+		d = "normal"
+	var main : float = GameDefs.SafeCrossing3D.CRUISE[d] * 30.0 / GameDefs.SafeCrossing3D.EVENT_GAP
+	return maxi(roundi(main * (1.0 + GameDefs.SafeCrossing3D.HAZARD_CHANCE[d])), 1)
 
 ## set expected targets based on current game and difficulty
 func set_expected_targets(speed: float) -> void:

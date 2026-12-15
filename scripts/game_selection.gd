@@ -232,7 +232,8 @@ func _on_rnr_game_pressed() -> void:
 
 func _on_sc3d_pressed() -> void:
 	Appdata.set_game("Safe Crossing 3D")
-	get_tree().change_scene_to_file("res://scene/safecrossing3D/sc3d_game.tscn")
+	Appdata.target_game_scene = "res://scene/safecrossing3D/sc3d_game.tscn"
+	_launch_game()
 
 
 func _on_juicer_game_pressed() -> void:

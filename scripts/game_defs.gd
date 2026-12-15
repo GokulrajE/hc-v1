@@ -94,3 +94,18 @@ class SafeCrossing:
 	const RESULT_DELAY   = 0.8
 	const BASE_SPEED     = 300.0   # default fallback scroll speed (px/s)
 	const PHASE_HEIGHT   = 1080.0  # px per scroll phase — used to convert time → speed
+
+class SafeCrossing3D:
+	const GAME_DURATION = 60.0
+	const RESULT_PAUSE  = 1.5
+	const EVENT_GAP     = 85.0    # metres between main events (zebra crossing / junction)
+	# Per difficulty. CRUISE = car top speed (m/s); HAZARD_CHANCE = chance of a street
+	# hazard between two main events; GREEN = player's green-light time at junctions;
+	# CUE = show a warning marker over a hazard before it moves.
+	const CRUISE        = {"easy": 9.0,  "normal": 11.0, "hard": 13.0}
+	const HAZARD_CHANCE = {"easy": 0.6,  "normal": 0.8,  "hard": 1.0}
+	const GREEN         = {"easy": 10.0, "normal": 8.0,  "hard": 6.0}
+	const CUE           = {"easy": true, "normal": false, "hard": false}
+	# Hazard reaction window (s) is the ROM-derived get_speed_for(difficulty), clamped:
+	const REACT_MIN     = 1.8
+	const REACT_MAX     = 6.0

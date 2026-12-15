@@ -1,0 +1,147 @@
+[
+  {
+    "file": "sky_panorama.png",
+    "size": [
+      4096,
+      2048
+    ],
+    "prompt": "Photorealistic game texture for clean modern South Indian city, natural soft late morning daylight, neutral white balance, gentle contrast. Absolutely no text, letters, logos, watermarks. No people. 2:1 equirectangular 360 degree sky only, clear rich blue with scattered soft cumulus, fading to brighter haze at horizon exactly halfway down, entire lower half featureless plain pale haze, no ground, buildings, sun disc. Left right seamlessly wrapping"
+  },
+  {
+    "file": "skyline_far.png",
+    "size": [
+      4096,
+      1024
+    ],
+    "prompt": "Photorealistic game texture for clean modern South Indian city, natural soft late morning daylight, neutral white balance, gentle contrast. Absolutely no text, letters, logos, watermarks. No people. ultra wide 3:1 isolated distant skyline cutout. Transparent sky, desaturated blue grey atmospheric haze silhouettes of layered apartments and office towers, rooftop water tanks, sparse coconut palm tops and one distant temple gopuram. Tallest tower reaches 60% canvas height. Solid filled continuous city baseline all along bottom to both edges. Seamless horizontally"
+  },
+  {
+    "file": "asphalt.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Photorealistic game texture for clean modern South Indian city, natural soft late morning daylight, neutral white balance, gentle contrast. Absolutely no text, letters, logos, watermarks. No people. square orthographic top down slightly worn dark grey asphalt fine aggregate, faint patches, no lane markings or cracks, evenly lit, seamless repeating both axes"
+  },
+  {
+    "file": "paving.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Photorealistic game texture for clean modern South Indian city, natural soft late morning daylight, neutral white balance, gentle contrast. Absolutely no text, letters, logos, watermarks. No people. square orthographic top down light grey rectangular concrete sidewalk pavers in regular horizontal running bond, subtle dirt, even lighting, seamless both axes, exactly eight rows with four bricks per row, parallel joints"
+  },
+  {
+    "file": "kerb.png",
+    "size": [
+      1024,
+      256
+    ],
+    "prompt": "Photorealistic game texture for clean modern South Indian city, natural soft late morning daylight, neutral white balance, gentle contrast. Absolutely no text, letters, logos, watermarks. No people. very wide 3:1 orthographic front view grey granite concrete kerb stones in a single horizontal row, uniform lighting, only vertical joints, stone fills whole frame no surroundings. Tile horizontally"
+  },
+  {
+    "file": "shopfront_a.png",
+    "size": [
+      2048,
+      1024
+    ],
+    "prompt": "Photorealistic game texture for clean modern South Indian city, natural soft late morning daylight, neutral white balance, gentle contrast. Absolutely no text, letters, logos, watermarks. No people. small Indian shops with half open metal roll up shutters, colorful completely blank signboards, tiled steps, plain plaster wall. Wide 2:1 straight on orthographic single storey ground floor elevation, no perspective. Fills frame edge to edge from fascia to threshold, no pavement, sky or road, seamless horizontal repeat with identical pillars at edges."
+  },
+  {
+    "file": "shopfront_b.png",
+    "size": [
+      2048,
+      1024
+    ],
+    "prompt": "Photorealistic game texture for clean modern South Indian city, natural soft late morning daylight, neutral white balance, gentle contrast. Absolutely no text, letters, logos, watermarks. No people. modern cafe and bakery with large glass windows and warm interior, striped fabric awning, blank fascia board. Wide 2:1 straight on orthographic single storey ground floor elevation, no perspective. Fills frame edge to edge from fascia to threshold, no pavement, sky or road, seamless horizontal repeat with identical pillars at edges."
+  },
+  {
+    "file": "shopfront_c.png",
+    "size": [
+      2048,
+      1024
+    ],
+    "prompt": "Photorealistic game texture for clean modern South Indian city, natural soft late morning daylight, neutral white balance, gentle contrast. Absolutely no text, letters, logos, watermarks. No people. pharmacy and clothing shop with glass doors, stone cladding and blank backlit sign panels. Wide 2:1 straight on orthographic single storey ground floor elevation, no perspective. Fills frame edge to edge from fascia to threshold, no pavement, sky or road, seamless horizontal repeat with identical pillars at edges."
+  },
+  {
+    "file": "upper_a.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Photorealistic game texture for clean modern South Indian city, natural soft late morning daylight, neutral white balance, gentle contrast. Absolutely no text, letters, logos, watermarks. No people. Indian apartments pastel painted plaster, small balconies with steel railings, a few AC outdoor units and potted plants. Square seamless tile both axes. Front orthographic elevation, precisely two complete storeys stacked vertically, same spacing. Edge to edge, no roof, sky or street, no perspective. Matching margins of plain wall at opposite edges."
+  },
+  {
+    "file": "upper_b.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Photorealistic game texture for clean modern South Indian city, natural soft late morning daylight, neutral white balance, gentle contrast. Absolutely no text, letters, logos, watermarks. No people. red brick apartment facade, white window frames. Square seamless tile both axes. Front orthographic elevation, precisely two complete storeys stacked vertically, same spacing. Edge to edge, no roof, sky or street, no perspective. Matching margins of plain wall at opposite edges."
+  },
+  {
+    "file": "upper_c.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Photorealistic game texture for clean modern South Indian city, natural soft late morning daylight, neutral white balance, gentle contrast. Absolutely no text, letters, logos, watermarks. No people. modern office blue grey glass curtain wall with concrete floor bands. Square seamless tile both axes. Front orthographic elevation, precisely two complete storeys stacked vertically, same spacing. Edge to edge, no roof, sky or street, no perspective. Matching margins of plain wall at opposite edges."
+  },
+  {
+    "file": "walk_01.png",
+    "size": [
+      2048,
+      512
+    ],
+    "prompt": "Photorealistic game texture for clean modern South Indian city, natural soft late morning daylight, neutral white balance, gentle contrast. Absolutely no text, letters, logos, watermarks. Square transparent PNG sprite atlas with exactly TWO rows of FOUR evenly spaced separate full body cutouts each. Same South Indian office man in light blue shirt grey trousers carrying a brown shoulder bag. Eight successive phases of one natural walk cycle, strict side profile facing RIGHT. Top row near foot forward heel strike, loading, passing with legs together, rising. Bottom row far foot forward heel strike, loading, passing, rising. Opposing arm swing. Same identity outfit and scale, feet aligned per row, clear transparent gaps between figures and rows, no cropping, no shadows, no grid. Realistic 3D human renders, soft even lighting."
+  },
+  {
+    "file": "walk_02.png",
+    "size": [
+      2048,
+      512
+    ],
+    "prompt": "Photorealistic game texture for clean modern South Indian city, natural soft late morning daylight, neutral white balance, gentle contrast. Absolutely no text, letters, logos, watermarks. Square transparent PNG sprite atlas with exactly TWO rows of FOUR evenly spaced separate full body cutouts each. Same South Indian woman in teal cotton saree carrying a handbag. Eight successive phases of one natural walk cycle, strict side profile facing RIGHT. Top row near foot forward heel strike, loading, passing with legs together, rising. Bottom row far foot forward heel strike, loading, passing, rising. Opposing arm swing. Same identity outfit and scale, feet aligned per row, clear transparent gaps between figures and rows, no cropping, no shadows, no grid. Realistic 3D human renders, soft even lighting."
+  },
+  {
+    "file": "walk_03.png",
+    "size": [
+      2048,
+      512
+    ],
+    "prompt": "Photorealistic game texture for clean modern South Indian city, natural soft late morning daylight, neutral white balance, gentle contrast. Absolutely no text, letters, logos, watermarks. Square transparent PNG sprite atlas with exactly TWO rows of FOUR evenly spaced separate full body cutouts each. Same South Indian elderly man white hair beige kurta walking slowly using walking stick. Eight successive phases of one natural walk cycle, strict side profile facing RIGHT. Top row near foot forward heel strike, loading, passing with legs together, rising. Bottom row far foot forward heel strike, loading, passing, rising. Opposing arm swing. Same identity outfit and scale, feet aligned per row, clear transparent gaps between figures and rows, no cropping, no shadows, no grid. Realistic 3D human renders, soft even lighting."
+  },
+  {
+    "file": "walk_04.png",
+    "size": [
+      2048,
+      512
+    ],
+    "prompt": "Photorealistic game texture for clean modern South Indian city, natural soft late morning daylight, neutral white balance, gentle contrast. Absolutely no text, letters, logos, watermarks. Square transparent PNG sprite atlas with exactly TWO rows of FOUR evenly spaced separate full body cutouts each. Same South Indian schoolgirl in white shirt navy knee length skirt school uniform with backpack. Eight successive phases of one natural walk cycle, strict side profile facing RIGHT. Top row near foot forward heel strike, loading, passing with legs together, rising. Bottom row far foot forward heel strike, loading, passing, rising. Opposing arm swing. Same identity outfit and scale, feet aligned per row, clear transparent gaps between figures and rows, no cropping, no shadows, no grid. Realistic 3D human renders, soft even lighting."
+  },
+  {
+    "file": "walk_05.png",
+    "size": [
+      2048,
+      512
+    ],
+    "prompt": "Photorealistic game texture for clean modern South Indian city, natural soft late morning daylight, neutral white balance, gentle contrast. Absolutely no text, letters, logos, watermarks. Square transparent PNG sprite atlas with exactly TWO rows of FOUR evenly spaced separate full body cutouts each. Same South Indian young woman jeans and kurti top. Eight successive phases of one natural walk cycle, strict side profile facing RIGHT. Top row near foot forward heel strike, loading, passing with legs together, rising. Bottom row far foot forward heel strike, loading, passing, rising. Opposing arm swing. Same identity outfit and scale, feet aligned per row, clear transparent gaps between figures and rows, no cropping, no shadows, no grid. Realistic 3D human renders, soft even lighting."
+  },
+  {
+    "file": "walk_06.png",
+    "size": [
+      2048,
+      512
+    ],
+    "prompt": "Photorealistic game texture for clean modern South Indian city, natural soft late morning daylight, neutral white balance, gentle contrast. Absolutely no text, letters, logos, watermarks. Square transparent PNG sprite atlas with exactly TWO rows of FOUR evenly spaced separate full body cutouts each. Same South Indian man white shirt and white veshti dhoti. Eight successive phases of one natural walk cycle, strict side profile facing RIGHT. Top row near foot forward heel strike, loading, passing with legs together, rising. Bottom row far foot forward heel strike, loading, passing, rising. Opposing arm swing. Same identity outfit and scale, feet aligned per row, clear transparent gaps between figures and rows, no cropping, no shadows, no grid. Realistic 3D human renders, soft even lighting."
+  },
+  {
+    "file": "contact_shadow.png",
+    "size": [
+      256,
+      256
+    ],
+    "prompt": null,
+    "method": "Pillow radial black shadow, alpha = round(153 * max(0, 1 - (radius/127.5)^2)^3)"
+  }
+]

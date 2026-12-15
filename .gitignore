@@ -19,3 +19,5 @@ mono_crash.*.json
 
 unity scripts/
 data/
+# Local helper tools (Python venv, asset generators) - not part of the game
+_tools/
